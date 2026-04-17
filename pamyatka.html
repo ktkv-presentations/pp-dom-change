@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Памятка — Карточка персонажа</title>
+  <style>
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f1a;
+      --surface: #181828;
+      --surface2: #1e1e32;
+      --border: #2a2a45;
+      --accent: #7c6af7;
+      --green: #6fcf7c;
+      --yellow: #f0c060;
+      --red: #ff6b8a;
+      --text: #d4d4f0;
+      --text-dim: #7070a0;
+      --code-bg: #0a0a16;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 32px 24px 80px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .header { text-align: center; margin-bottom: 40px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .header-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); background: #7c6af711; border: 1px solid #7c6af733; padding: 4px 14px; border-radius: 20px; margin-bottom: 14px; }
+    h1 { font-size: 26px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .header p { color: var(--text-dim); font-size: 13px; }
+
+    /* SECTION */
+    .section { margin-bottom: 36px; }
+    .section-title { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* COPY BLOCK */
+    .copy-block { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; }
+    .copy-block:hover { border-color: var(--accent); box-shadow: 0 0 16px rgba(124,106,247,0.15); }
+    .copy-block.copied { border-color: var(--green); }
+    .copy-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: 11px; }
+    .copy-desc { color: var(--text-dim); font-weight: 600; }
+    .copy-hint { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .copy-block.copied .copy-hint { color: var(--green); }
+    .copy-code { padding: 12px 14px; font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 12.5px; line-height: 1.7; color: var(--text); white-space: pre; overflow-x: auto; }
+
+    /* Syntax */
+    .t  { color: var(--text-dim); }
+    .tn { color: var(--red); }
+    .an { color: var(--yellow); }
+    .av { color: var(--green); }
+
+    /* TWO COLS */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* STYLES GRID */
+    .styles-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+    .style-preview { border-radius: 10px; padding: 16px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s, transform 0.15s; position: relative; }
+    .style-preview:hover { transform: translateY(-2px); }
+    .style-preview.copied { border-color: var(--green) !important; }
+    .style-preview-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.55; margin-bottom: 4px; }
+    .style-preview-name { font-size: 15px; font-weight: 900; margin-bottom: 4px; }
+    .style-preview-desc { font-size: 11px; opacity: 0.5; }
+    .style-preview-hint { position: absolute; top: 10px; right: 12px; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: 0.45; }
+    .sp-1 { background: #12111a; color: #e8dfc8; border-color: #3a2f1a; } .sp-1 .style-preview-name { color: #f0d98a; }
+    .sp-2 { background: #080c14; color: #c8e8ff; border-color: #00d4ff22; } .sp-2 .style-preview-name { color: #00d4ff; }
+    .sp-3 { background: #0f1f14; color: #d4ead8; border-color: #2a4a2e; } .sp-3 .style-preview-name { color: #8fe897; }
+    .sp-4 { background: #fff; color: #1a1a2e; border-color: #e0e0e0; box-shadow: 4px 4px 0 #ff5c8a; } .sp-4 .style-preview-name { color: #ff5c8a; }
+
+    /* COLORS */
+    .colors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap: 8px; }
+    .color-chip { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .color-chip:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+    .color-chip.copied { outline: 2px solid var(--green); }
+    .color-swatch { height: 40px; }
+    .color-info { background: var(--surface); padding: 6px 10px; }
+    .color-name { font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .color-hex { font-family: monospace; font-size: 11px; color: var(--text-dim); }
+
+    /* EMOJI GRID */
+    .emoji-section-title { font-size: 11px; font-weight: 700; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; margin: 12px 0 8px; }
+    .emoji-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .emoji-btn { font-size: 22px; cursor: pointer; padding: 6px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; transition: transform 0.15s, background 0.15s; user-select: none; }
+    .emoji-btn:hover { background: var(--surface2); transform: scale(1.15); }
+
+    /* PROPS TABLE */
+    .props-table { width: 100%; border-collapse: collapse; }
+    .props-table th { text-align: left; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .props-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+    .props-table tr:last-child td { border-bottom: none; }
+    .props-table tr:hover td { background: var(--surface); }
+    .prop-name { font-family: monospace; color: var(--yellow); font-size: 12px; }
+    .prop-example { font-family: monospace; color: var(--green); font-size: 12px; }
+    .prop-desc { color: var(--text-dim); }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--green); color: #0a1a0a; font-size: 12px; font-weight: 800; letter-spacing: 1px; padding: 10px 24px; border-radius: 100px; transition: transform 0.3s cubic-bezier(0.175,0.885,0.32,1.275); pointer-events: none; z-index: 100; }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    code { font-family: monospace; font-size: 12px; background: var(--surface2); color: var(--yellow); padding: 2px 6px; border-radius: 4px; }
+
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-tag">Профпроба · Фронтенд</div>
+    <h1>📋 Памятка</h1>
+    <p>Нажми на любой блок — скопируется в буфер обмена</p>
+  </div>
+
+
+  <!-- ШАБЛОНЫ -->
+  <div class="section">
+    <div class="section-title">Шаблоны — выбери стиль</div>
+    <div class="styles-grid">
+      <div class="style-preview sp-1" onclick="copyText('style-1',this)">
+        <div class="style-preview-hint">нажми чтобы скопировать</div>
+        <div class="style-preview-label">Шаблон 1</div>
+        <div class="style-preview-name">Тёмный / RPG</div>
+        <div class="style-preview-desc">Тёмный фон · Золото</div>
+      </div>
+      <div class="style-preview sp-2" onclick="copyText('style-2',this)">
+        <div class="style-preview-hint">нажми чтобы скопировать</div>
+        <div class="style-preview-label">Шаблон 2</div>
+        <div class="style-preview-name">Неон / Киберпанк</div>
+        <div class="style-preview-desc">Чёрный фон · Голубой неон</div>
+      </div>
+      <div class="style-preview sp-3" onclick="copyText('style-3',this)">
+        <div class="style-preview-hint">нажми чтобы скопировать</div>
+        <div class="style-preview-label">Шаблон 3</div>
+        <div class="style-preview-name">Природа / Живой</div>
+        <div class="style-preview-desc">Тёмно-зелёный · Мягкий</div>
+      </div>
+      <div class="style-preview sp-4" onclick="copyText('style-4',this)">
+        <div class="style-preview-hint">нажми чтобы скопировать</div>
+        <div class="style-preview-label">Шаблон 4</div>
+        <div class="style-preview-name">Яркий / Поп</div>
+        <div class="style-preview-desc">Белый фон · Розовые акценты</div>
+      </div>
+    </div>
+    <p style="color:var(--text-dim);font-size:12px;margin-top:10px;">📌 Вставь в: <code>&lt;div class="card style-1"&gt;</code> — замени <code>style-1</code></p>
+  </div>
+
+
+  <!-- ОСНОВНЫЕ ТЕГИ -->
+  <div class="section">
+    <div class="section-title">Основные блоки карточки</div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Аватар (большое эмодзи)</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"card-avatar"</span><span class="t">&gt;</span>🧙<span class="t">&lt;/</span><span class="tn">div</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Бейдж / звание</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"card-badge"</span><span class="t">&gt;</span>✦ Игрок #001<span class="t">&lt;/</span><span class="tn">div</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Имя (заголовок)</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">h1</span> <span class="an">class</span>=<span class="av">"card-name"</span><span class="t">&gt;</span>Имя Фамилия<span class="t">&lt;/</span><span class="tn">h1</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Роль / специализация</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">p</span> <span class="an">class</span>=<span class="av">"card-role"</span><span class="t">&gt;</span>Твоя роль<span class="t">&lt;/</span><span class="tn">p</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Описание / пару слов о себе</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">p</span> <span class="an">class</span>=<span class="av">"card-desc"</span><span class="t">&gt;</span>Пару слов о себе...<span class="t">&lt;/</span><span class="tn">p</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Разделитель между блоками</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"card-divider"</span><span class="t">&gt;&lt;/</span><span class="tn">div</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Девиз / цитата</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">p</span> <span class="an">class</span>=<span class="av">"card-quote"</span><span class="t">&gt;</span>«Твой девиз»<span class="t">&lt;/</span><span class="tn">p</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Статус (онлайн-точка)</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"card-status"</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"status-dot"</span><span class="t">&gt;&lt;/</span><span class="tn">div</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">span</span><span class="t">&gt;</span>В сети · Что-то делаю<span class="t">&lt;/</span><span class="tn">span</span><span class="t">&gt;</span>
+<span class="t">&lt;/</span><span class="tn">div</span><span class="t">&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- ХАРАКТЕРИСТИКИ -->
+  <div class="section">
+    <div class="section-title">Характеристики и уровень</div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Одна строка характеристики</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"stat"</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">span</span> <span class="an">class</span>=<span class="av">"stat-label"</span><span class="t">&gt;</span>🔥 Название<span class="t">&lt;/</span><span class="tn">span</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"stat-bar-bg"</span><span class="t">&gt;&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"stat-bar-fill"</span> <span class="an">style</span>=<span class="av">"width: 80%"</span><span class="t">&gt;&lt;/</span><span class="tn">div</span><span class="t">&gt;&lt;/</span><span class="tn">div</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">span</span> <span class="an">class</span>=<span class="av">"stat-value"</span><span class="t">&gt;</span>80<span class="t">&lt;/</span><span class="tn">span</span><span class="t">&gt;</span>
+<span class="t">&lt;/</span><span class="tn">div</span><span class="t">&gt;</span></div>
+    </div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Блок уровня (целиком)</span><span class="copy-hint">↑ нажми скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"card-level"</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"level-header"</span><span class="t">&gt;</span>
+    <span class="t">&lt;</span><span class="tn">span</span> <span class="an">class</span>=<span class="av">"level-title"</span><span class="t">&gt;</span>Уровень<span class="t">&lt;/</span><span class="tn">span</span><span class="t">&gt;</span>
+    <span class="t">&lt;</span><span class="tn">span</span> <span class="an">class</span>=<span class="av">"level-value"</span><span class="t">&gt;</span>7<span class="t">&lt;/</span><span class="tn">span</span><span class="t">&gt;</span>
+  <span class="t">&lt;/</span><span class="tn">div</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"level-bar-bg"</span><span class="t">&gt;&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"level-bar-fill"</span> <span class="an">style</span>=<span class="av">"width: 65%"</span><span class="t">&gt;&lt;/</span><span class="tn">div</span><span class="t">&gt;&lt;/</span><span class="tn">div</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"level-caption"</span><span class="t">&gt;</span>65 / 100 до следующего уровня<span class="t">&lt;/</span><span class="tn">div</span><span class="t">&gt;</span>
+<span class="t">&lt;/</span><span class="tn">div</span><span class="t">&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- НАВЫКИ / ДОСТИЖЕНИЯ / ИНВЕНТАРЬ -->
+  <div class="section">
+    <div class="section-title">Навыки, инвентарь, достижения</div>
+
+    <div class="two-col">
+
+      <div>
+        <div class="copy-block" onclick="copyBlock(this)">
+          <div class="copy-header"><span class="copy-desc">Тег навыка</span><span class="copy-hint">↑ скопировать</span></div>
+          <div class="copy-code"><span class="t">&lt;</span><span class="tn">span</span> <span class="an">class</span>=<span class="av">"skill-tag"</span><span class="t">&gt;</span>🎵 Музыка<span class="t">&lt;/</span><span class="tn">span</span><span class="t">&gt;</span></div>
+        </div>
+
+        <div class="copy-block" onclick="copyBlock(this)">
+          <div class="copy-header"><span class="copy-desc">Достижение</span><span class="copy-hint">↑ скопировать</span></div>
+          <div class="copy-code"><span class="t">&lt;</span><span class="tn">span</span> <span class="an">class</span>=<span class="av">"achievement"</span><span class="t">&gt;</span>🏆 Победитель<span class="t">&lt;/</span><span class="tn">span</span><span class="t">&gt;</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="copy-block" onclick="copyBlock(this)">
+          <div class="copy-header"><span class="copy-desc">Предмет инвентаря</span><span class="copy-hint">↑ скопировать</span></div>
+          <div class="copy-code"><span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"inventory-item"</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">span</span> <span class="an">class</span>=<span class="av">"item-icon"</span><span class="t">&gt;</span>🎒<span class="t">&lt;/</span><span class="tn">span</span><span class="t">&gt;</span>
+  <span class="t">&lt;</span><span class="tn">span</span> <span class="an">class</span>=<span class="av">"item-name"</span><span class="t">&gt;</span>Предмет<span class="t">&lt;/</span><span class="tn">span</span><span class="t">&gt;</span>
+<span class="t">&lt;/</span><span class="tn">div</span><span class="t">&gt;</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copy-block" onclick="copyBlock(this)">
+      <div class="copy-header"><span class="copy-desc">Заголовок секции (section-label)</span><span class="copy-hint">↑ скопировать</span></div>
+      <div class="copy-code"><span class="t">&lt;</span><span class="tn">div</span> <span class="an">class</span>=<span class="av">"section-label"</span><span class="t">&gt;</span>Название секции<span class="t">&lt;/</span><span class="tn">div</span><span class="t">&gt;</span></div>
+    </div>
+
+  </div>
+
+
+  <!-- CSS СВОЙСТВА -->
+  <div class="section">
+    <div class="section-title">CSS — менять стили через style=""</div>
+    <table class="props-table">
+      <thead>
+        <tr><th>Свойство</th><th>Пример</th><th>Что делает</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="prop-name">color</span></td><td><span class="prop-example">color: red</span></td><td class="prop-desc">Цвет текста</td></tr>
+        <tr><td><span class="prop-name">background</span></td><td><span class="prop-example">background: #1a1a2e</span></td><td class="prop-desc">Цвет фона элемента</td></tr>
+        <tr><td><span class="prop-name">font-size</span></td><td><span class="prop-example">font-size: 40px</span></td><td class="prop-desc">Размер текста</td></tr>
+        <tr><td><span class="prop-name">font-weight</span></td><td><span class="prop-example">font-weight: 900</span></td><td class="prop-desc">Жирность (100–900)</td></tr>
+        <tr><td><span class="prop-name">border-radius</span></td><td><span class="prop-example">border-radius: 20px</span></td><td class="prop-desc">Скругление углов</td></tr>
+        <tr><td><span class="prop-name">opacity</span></td><td><span class="prop-example">opacity: 0.5</span></td><td class="prop-desc">Прозрачность (0–1)</td></tr>
+        <tr><td><span class="prop-name">letter-spacing</span></td><td><span class="prop-example">letter-spacing: 3px</span></td><td class="prop-desc">Расстояние между буквами</td></tr>
+        <tr><td><span class="prop-name">text-align</span></td><td><span class="prop-example">text-align: center</span></td><td class="prop-desc">Выравнивание текста</td></tr>
+        <tr><td><span class="prop-name">padding</span></td><td><span class="prop-example">padding: 12px</span></td><td class="prop-desc">Внутренний отступ</td></tr>
+        <tr><td><span class="prop-name">width</span></td><td><span class="prop-example">width: 80%</span></td><td class="prop-desc">Ширина (для полосок — это заполненность)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- ЦВЕТА -->
+  <div class="section">
+    <div class="section-title">Готовые цвета (нажми — скопируется HEX)</div>
+    <div class="colors-grid" id="colorsGrid"></div>
+  </div>
+
+
+  <!-- ЭМОДЗИ -->
+  <div class="section">
+    <div class="section-title">Эмодзи (нажми — скопируется)</div>
+
+    <div class="emoji-section-title">Аватары</div>
+    <div class="emoji-grid" id="emojiAvatars"></div>
+
+    <div class="emoji-section-title">Характеристики</div>
+    <div class="emoji-grid" id="emojiStats"></div>
+
+    <div class="emoji-section-title">Инвентарь</div>
+    <div class="emoji-grid" id="emojiInventory"></div>
+
+    <div class="emoji-section-title">Достижения</div>
+    <div class="emoji-grid" id="emojiAchiev"></div>
+  </div>
+
+
+  <div id="toast">Скопировано!</div>
+
+
+  <script>
+
+    // COLORS
+    const colors = [
+      {name:'Ярко-красный', hex:'#ff4444'}, {name:'Розовый',      hex:'#ff5c8a'},
+      {name:'Оранжевый',    hex:'#ff8c42'}, {name:'Золотой',      hex:'#f0c060'},
+      {name:'Жёлтый',      hex:'#ffe066'}, {name:'Зелёный',      hex:'#6fcf7c'},
+      {name:'Морской',      hex:'#00d4b0'}, {name:'Неон-голубой', hex:'#00d4ff'},
+      {name:'Синий',        hex:'#4a90ff'}, {name:'Фиолетовый',   hex:'#7c6af7'},
+      {name:'Лиловый',      hex:'#c36af7'}, {name:'Белый',        hex:'#ffffff'},
+      {name:'Светло-серый', hex:'#d4d4f0'}, {name:'Тёмно-синий',  hex:'#1a1a2e'},
+      {name:'Чёрный',       hex:'#080808'}, {name:'Тёмно-зелёный',hex:'#0f1f14'},
+    ];
+
+    const grid = document.getElementById('colorsGrid');
+    colors.forEach(c => {
+      const chip = document.createElement('div');
+      chip.className = 'color-chip';
+      chip.innerHTML = `<div class="color-swatch" style="background:${c.hex}"></div><div class="color-info"><div class="color-name">${c.name}</div><div class="color-hex">${c.hex}</div></div>`;
+      chip.onclick = () => { navigator.clipboard.writeText(c.hex); chip.classList.add('copied'); showToast(c.hex); setTimeout(()=>chip.classList.remove('copied'),1500); };
+      grid.appendChild(chip);
+    });
+
+    // EMOJI
+    const emojiGroups = {
+      emojiAvatars:   ['🧙','🧑‍💻','🎨','🎮','🏄','🦸','🧑‍🎤','🧑‍🚀','🦊','🐉','🦁','🌙','⚡','🔮','🎭','🤖','👾','🧠','🦋','🌊'],
+      emojiStats:     ['💪','⚡','🎨','🧠','💡','🏆','🔥','🎯','🚀','🎵','📚','⚔️','🛡️','🌟','✨','😴','🤝','👑','💎','🎲'],
+      emojiInventory: ['⚔️','🛡️','🧪','🎒','💻','📓','☕','🎧','📱','🔑','💊','🗡️','🏹','🔭','📷','🎸','🎹','🎨','🧩','🃏'],
+      emojiAchiev:    ['🏆','🥇','🥈','🎖️','⭐','🌟','💫','🏅','🎗️','🔓','🎓','📜','💎','👑','🚀','🔥','⚡','🌈','🎯','✅'],
+    };
+
+    Object.entries(emojiGroups).forEach(([id, emojis]) => {
+      const container = document.getElementById(id);
+      emojis.forEach(e => {
+        const btn = document.createElement('div');
+        btn.className = 'emoji-btn';
+        btn.textContent = e;
+        btn.onclick = () => {
+          navigator.clipboard.writeText(e);
+          showToast(e + ' скопировано');
+          btn.style.transform = 'scale(1.4)';
+          btn.style.background = 'var(--surface2)';
+          setTimeout(()=>{ btn.style.transform=''; btn.style.background=''; }, 350);
+        };
+        container.appendChild(btn);
+      });
+    });
+
+    // COPY BLOCK
+    function copyBlock(el) {
+      const text = el.querySelector('.copy-code').innerText;
+      navigator.clipboard.writeText(text);
+      el.classList.add('copied');
+      el.querySelector('.copy-hint').textContent = '✓ скопировано!';
+      showToast('Скопировано!');
+      setTimeout(()=>{ el.classList.remove('copied'); el.querySelector('.copy-hint').textContent='↑ нажми скопировать'; }, 2000);
+    }
+
+    function copyText(text, el) {
+      navigator.clipboard.writeText(text);
+      el.classList.add('copied');
+      showToast('"' + text + '" скопировано!');
+      setTimeout(()=>el.classList.remove('copied'), 1500);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(()=>t.classList.remove('show'), 1800);
+    }
+
+  </script>
+
+</body>
+</html>

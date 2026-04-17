@@ -1,0 +1,411 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    font-family: sans-serif;
+    background: #1a1a2e;
+    padding: 40px 20px;
+}
+
+.card {
+    width: 420px;
+    border-radius: 18px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-avatar {
+    font-size: 72px;
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+    text-align: center;
+}
+
+.card-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+}
+
+.card-name {
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.card-role {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.65;
+}
+
+.card-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+
+.card-divider {
+    height: 1px;
+    background: currentColor;
+    opacity: 0.12;
+    margin: 16px 0;
+}
+
+.section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    opacity: 0.4;
+    margin-bottom: 10px;
+}
+
+/* Уровень */
+.card-level {
+    margin-bottom: 4px;
+}
+.level-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+}
+.level-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.4;
+}
+.level-value {
+    font-size: 18px;
+    font-weight: 900;
+    opacity: 0.9;
+}
+.level-bar-bg {
+    height: 8px;
+    border-radius: 4px;
+    background: currentColor;
+    opacity: 0.15;
+    overflow: hidden;
+}
+.level-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: currentColor;
+    opacity: 1;
+}
+.level-caption {
+    font-size: 10px;
+    opacity: 0.35;
+    margin-top: 5px;
+    text-align: right;
+}
+
+/* Характеристики */
+.card-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    width: 140px;
+    opacity: 0.65;
+    flex-shrink: 0;
+}
+.stat-bar-bg {
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: currentColor;
+    opacity: 0.15;
+}
+.stat-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: currentColor;
+    opacity: 1;
+}
+.stat-value {
+    font-size: 12px;
+    font-weight: 800;
+    width: 26px;
+    text-align: right;
+    opacity: 0.8;
+}
+
+/* Навыки */
+.card-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 4px;
+}
+.skill-tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid currentColor;
+    opacity: 0.75;
+}
+
+/* Инвентарь */
+.card-inventory {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.inventory-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid currentColor;
+    opacity: 0.7;
+    min-width: 62px;
+    text-align: center;
+}
+.item-icon {
+    font-size: 24px;
+}
+.item-name {
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.7;
+    letter-spacing: 0.5px;
+}
+
+/* Достижения */
+.card-achievements {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 4px;
+}
+.achievement {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid currentColor;
+    opacity: 0.6;
+}
+
+/* Статус */
+.card-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.6;
+    margin-bottom: 4px;
+}
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6fcf7c;
+    flex-shrink: 0;
+    box-shadow: 0 0 6px #6fcf7c;
+}
+
+/* Цитата */
+.card-quote {
+    font-size: 13px;
+    line-height: 1.65;
+    font-style: italic;
+    opacity: 0.7;
+    border-left: 3px solid currentColor;
+    padding-left: 14px;
+}
+
+/* Декор */
+.card-number {
+    position: absolute;
+    bottom: 16px;
+    right: 20px;
+    font-size: 72px;
+    font-weight: 900;
+    opacity: 0.05;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ============================================================
+       ШАБЛОН 1 — ТЁМНЫЙ / RPG
+    ============================================================ */
+.style-1 {
+    background: #12111a;
+    color: #e8dfc8;
+    border: 1px solid #3a2f1a;
+    box-shadow: 0 0 50px rgba(180, 130, 40, 0.12);
+}
+.style-1 .card-badge {
+    background: #2a2010;
+    color: #c9a84c;
+    border: 1px solid #c9a84c44;
+}
+.style-1 .card-name {
+    color: #f0d98a;
+}
+.style-1 .stat-bar-fill,
+.style-1 .level-bar-fill {
+    background: #c9a84c;
+    opacity: 1;
+}
+.style-1 .skill-tag {
+    border-color: #c9a84c88;
+    color: #f0d98a;
+}
+.style-1 .inventory-item {
+    border-color: #c9a84c44;
+}
+.style-1 .card-quote {
+    border-color: #c9a84c;
+}
+
+/* ============================================================
+       ШАБЛОН 2 — НЕОН / КИБЕРПАНК
+    ============================================================ */
+.style-2 {
+    background: #080c14;
+    color: #c8e8ff;
+    border: 1px solid #00d4ff22;
+    box-shadow: 0 0 50px rgba(0, 180, 255, 0.08);
+}
+.style-2 .card-badge {
+    background: #001824;
+    color: #00d4ff;
+    border: 1px solid #00d4ff44;
+}
+.style-2 .card-name {
+    color: #00d4ff;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+.style-2 .stat-bar-fill,
+.style-2 .level-bar-fill {
+    background: #00d4ff;
+    box-shadow: 0 0 6px rgba(0, 212, 255, 0.7);
+    opacity: 1;
+}
+.style-2 .skill-tag {
+    border-color: #00d4ff55;
+    color: #00d4ff;
+}
+.style-2 .inventory-item {
+    border-color: #00d4ff33;
+}
+.style-2 .card-quote {
+    border-color: #00d4ff;
+}
+
+/* ============================================================
+       ШАБЛОН 3 — ПРИРОДА / ЖИВОЙ
+    ============================================================ */
+.style-3 {
+    background: #0f1f14;
+    color: #d4ead8;
+    border: 1px solid #2a4a2e;
+    box-shadow: 0 0 50px rgba(60, 160, 80, 0.08);
+}
+.style-3 .card-badge {
+    background: #162a1a;
+    color: #6fcf7c;
+    border: 1px solid #6fcf7c44;
+}
+.style-3 .card-name {
+    color: #8fe897;
+}
+.style-3 .stat-bar-fill,
+.style-3 .level-bar-fill {
+    background: #6fcf7c;
+    opacity: 1;
+}
+.style-3 .skill-tag {
+    border-color: #6fcf7c55;
+    color: #8fe897;
+}
+.style-3 .inventory-item {
+    border-color: #6fcf7c33;
+}
+.style-3 .card-quote {
+    border-color: #6fcf7c;
+}
+
+/* ============================================================
+       ШАБЛОН 4 — ЯРКИЙ / ПОП
+    ============================================================ */
+.style-4 {
+    background: #ffffff;
+    color: #1a1a2e;
+    border: 2px solid #e8e8f0;
+    box-shadow: 6px 6px 0 #ff5c8a;
+}
+.style-4 .card-badge {
+    background: #fff0f4;
+    color: #ff5c8a;
+    border: 1px solid #ff5c8a44;
+}
+.style-4 .card-name {
+    color: #ff5c8a;
+}
+.style-4 .stat-bar-bg,
+.style-4 .level-bar-bg {
+    background: #e0e0e0;
+    opacity: 1;
+}
+.style-4 .stat-bar-fill,
+.style-4 .level-bar-fill {
+    background: #ff5c8a;
+    opacity: 1;
+}
+.style-4 .skill-tag {
+    border-color: #ff5c8a88;
+    color: #ff5c8a;
+}
+.style-4 .inventory-item {
+    border-color: #e8e8f0;
+    color: #1a1a2e;
+}
+.style-4 .card-quote {
+    border-color: #ff5c8a;
+    color: #555;
+}
+.style-4 .card-number {
+    color: #1a1a2e;
+}
